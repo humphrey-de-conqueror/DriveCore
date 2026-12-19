@@ -1,0 +1,22 @@
+#!/bin/sh
+PIDFILE="/var/run/ecu-sim.pid"
+
+case "$1" in
+    start)
+        echo "Starting ecu-sim..."
+        start-stop-daemon -S -b -m -p "$PIDFILE" -x /usr/bin/ecu-sim -- vcan0 500
+        ;;
+    stop)
+        echo "Stopping ecu-sim..."
+        start-stop-daemon -K -p "$PIDFILE" 2>/dev/null || true
+        rm -f "$PIDFILE"
+        ;;
+    restart|reload)
+        "$0" stop
+        "$0" start
+        ;;
+    *)
+        echo "Usage: $0 {start|stop|restart}"
+        exit 1
+        ;;
+esac

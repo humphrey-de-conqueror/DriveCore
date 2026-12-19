@@ -1,0 +1,22 @@
+#!/bin/sh
+PIDFILE="/var/run/diag-gateway.pid"
+
+case "$1" in
+    start)
+        echo "Starting diag-gateway..."
+        start-stop-daemon -S -b -m -p "$PIDFILE" -x /usr/bin/diag-gateway -- vcan0 /var/log/drivecore-dtc.log
+        ;;
+    stop)
+        echo "Stopping diag-gateway..."
+        start-stop-daemon -K -p "$PIDFILE" 2>/dev/null || true
+        rm -f "$PIDFILE"
+        ;;
+    restart|reload)
+        "$0" stop
+        "$0" start
+        ;;
+    *)
+        echo "Usage: $0 {start|stop|restart}"
+        exit 1
+        ;;
+esac
