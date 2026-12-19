@@ -1,0 +1,22 @@
+#!/bin/sh
+
+case "$1" in
+    start)
+        echo "Setting up virtual CAN interface vcan0..."
+        ip link add dev vcan0 type vcan 2>/dev/null || true
+        ip link set up vcan0
+        ;;
+    stop)
+        echo "Bringing down vcan0..."
+        ip link set down vcan0 2>/dev/null || true
+        ip link del dev vcan0 2>/dev/null || true
+        ;;
+    restart|reload)
+        "$0" stop
+        "$0" start
+        ;;
+    *)
+        echo "Usage: $0 {start|stop|restart}"
+        exit 1
+        ;;
+esac

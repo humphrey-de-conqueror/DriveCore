@@ -1,0 +1,4 @@
+config BR2_PACKAGE_DIAG_GATEWAY
+	bool "diag-gateway"
+	help
+	  DriveCore CAN-to-TCP diagnostics gateway and DTC logger daemon.

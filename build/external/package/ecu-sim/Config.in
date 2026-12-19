@@ -1,0 +1,4 @@
+config BR2_PACKAGE_ECU_SIM
+	bool "ecu-sim"
+	help
+	  DriveCore virtual ECU CAN-Bus telemetry and fault-injection daemon.

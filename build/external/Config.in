@@ -1,0 +1,2 @@
+source "$BR2_EXTERNAL_DRIVECORE_PATH/package/ecu-sim/Config.in"
+source "$BR2_EXTERNAL_DRIVECORE_PATH/package/diag-gateway/Config.in"
